@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indigo Sun Studios · Independent software studio</title>
+<meta name="description" content="We’re Indigo Sun Studios, an independent software studio. We design, build, and publish apps for everyday life. Meet the two families behind the name.">
+<link rel="icon" href="assets/sunburst-light.svg">
+<link rel="stylesheet" href="style.css">
+</head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a href="#top" aria-label="Indigo Sun Studios home"><img class="logo" src="assets/logo-light.svg" alt="Indigo Sun Studios"></a>
+<nav aria-label="Main"><a href="#work">What we do</a><a href="#story">Our story</a><a href="#contact">Contact</a>
+<button id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 8.4 8.4 0 0 0 20.8 14Z"/></svg></button></nav></header>
+<main id="main">
+<section class="hero wrap">
+<div class="intro"><h1>Driven by<br><em>curiosity.</em></h1>
+<p>We’re Indigo Sun Studios, an independent software studio. We design, build, and publish apps for everyday life.</p>
+<a class="go" href="#work">Explore the studio <span aria-hidden="true">↓</span></a></div>
+<img class="mosaic" src="assets/ribbon-06c.svg" width="500" height="500" alt="A saffron sun reflected in indigo water, framed by saffron and lavender ribbons and two ten-petal sunbursts.">
+</section>
+<section id="work"><div class="wrap split">
+<div class="sunrise"><h2>What we do</h2>
+<svg viewBox="0 0 306 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+<path d="M103 69a50 50 0 0 1 100 0Z" fill="currentColor" stroke="none"/>
+<path d="M0 77H306M26 87H280M57 97H249" stroke="#b7b4e7"/>
+<path d="M153 0v11M118 9l6 10M188 9l-6 10M93 34l10 6M213 34l-10 6M84 62l11 1M222 62l-11 1"/></svg></div>
+<div><p>Some ideas start with a daily frustration. Others start with “I wonder if we could…”</p>
+<p>We start with a sketch, then build the smallest version we can try out. Using it ourselves helps us spot what’s missing and what we can leave out.</p>
+<p>When an idea becomes an app, we stay with it. We listen to the people who use it, fix what gets in their way, and keep refining the details.</p></div>
+</div></section>
+<section class="wrap split" id="story">
+<img class="mark" src="assets/sunburst-light.svg" alt="Ten petals alternating saffron and indigo">
+<div><h2>Two families.<br>One <em>rising sun.</em></h2>
+<p>We named the studio for our fathers. Indigo is a nod to one father’s name. The sun reflects the meaning of the other’s.</p>
+<p>Our sunburst has five petals for our Gujarati family and five for our Telugu family. We left the center open for what we’ll make next.</p></div></section>
+<section class="wrap contact" id="contact">
+<h2>Say <em>hello.</em></h2>
+<a href="mailto:hello@indigosunstudios.com">hello@indigosunstudios.com <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Indigo Sun Studios LLC</span><a href="#privacy" id="notice">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="Close privacy notice" autofocus>×</button></form>
+<h2 id="privacy-title">Privacy</h2><p>This page uses no advertising or analytics tools. Your browser remembers your color preference on this device.</p>
+<p>On the public site, GitHub Pages logs visitors’ IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<p>If you email us, we use your address and message to respond. For privacy questions, contact <a href="mailto:privacy@indigosunstudios.com">privacy@indigosunstudios.com</a>.</p></dialog>
+<script>
+const notice=document.querySelector('#privacy')
+document.querySelector('#notice').onclick=e=>{e.preventDefault(); notice.showModal()}
+const toggle=document.getElementById('theme')
+const moon=toggle.querySelector('svg').innerHTML
+function theme(dark){
+ document.body.classList.toggle('night',dark)
+ toggle.setAttribute('aria-pressed',dark)
+ for(const img of document.querySelectorAll('.logo,.mark'))img.src=img.src.replace(/(dark|light)\.svg$/,dark?'dark.svg':'light.svg')
+ toggle.querySelector('svg').innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>':moon
+}
+try{if(localStorage.getItem('indigo-theme')==='dark')theme(true)}catch{}
+toggle.onclick=()=>{
+ const dark=!document.body.classList.contains('night')
+ theme(dark)
+ try{localStorage.setItem('indigo-theme',dark?'dark':'light')}catch{}
+}
+</script></body></html>

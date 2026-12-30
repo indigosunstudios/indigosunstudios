@@ -4,7 +4,7 @@
 <title>Indigo Sun Studios · Independent software studio</title>
 <meta name="description" content="We are Indigo Sun Studios, an independent software studio. We design, build, and publish apps for everyday life. Meet the two families behind the name.">
 <link rel="icon" href="assets/sunburst-light.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a href="#top" aria-label="Indigo Sun Studios home"><img class="logo" src="assets/logo-light.svg" alt="Indigo Sun Studios"></a>
@@ -44,6 +44,12 @@
 <section class="wrap projects" id="projects" aria-labelledby="projects-title">
 <h2 id="projects-title">Current <em>projects.</em></h2>
 <div class="portfolio">
+<article>
+<div class="art weather"><svg aria-hidden="true" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" stroke="currentColor" fill="none" stroke-width="1.6"><g><path d="M-22 -20 C200 70 8 130 14 200 S115 273 90 365"/><path d="M-6 -20 C215 70 22 130 30 200 S132 273 107 365"/><path d="M10 -20 C230 70 36 130 46 200 S149 273 124 365"/><path d="M26 -20 C245 70 50 130 62 200 S166 273 141 365"/><path d="M42 -20 C260 70 64 130 78 200 S183 273 158 365"/><path d="M58 -20 C275 70 78 130 94 200 S200 273 175 365"/><path d="M74 -20 C290 70 92 130 110 200 S217 273 192 365"/><path d="M90 -20 C305 70 106 130 126 200 S234 273 209 365"/><path d="M106 -20 C320 70 120 130 142 200 S251 273 226 365"/><path d="M122 -20 C335 70 134 130 158 200 S268 273 243 365"/><path d="M138 -20 C350 70 148 130 174 200 S285 273 260 365"/></g><g transform="translate(600 300) rotate(180)"><path d="M-22 -20 C200 70 8 130 14 200 S115 273 90 365"/><path d="M-6 -20 C215 70 22 130 30 200 S132 273 107 365"/><path d="M10 -20 C230 70 36 130 46 200 S149 273 124 365"/><path d="M26 -20 C245 70 50 130 62 200 S166 273 141 365"/><path d="M42 -20 C260 70 64 130 78 200 S183 273 158 365"/><path d="M58 -20 C275 70 78 130 94 200 S200 273 175 365"/><path d="M74 -20 C290 70 92 130 110 200 S217 273 192 365"/><path d="M90 -20 C305 70 106 130 126 200 S234 273 209 365"/><path d="M106 -20 C320 70 120 130 142 200 S251 273 226 365"/><path d="M122 -20 C335 70 134 130 158 200 S268 273 243 365"/><path d="M138 -20 C350 70 148 130 174 200 S285 273 260 365"/></g></svg><img width="108" height="108" src="assets/stormento.svg" alt=""></div>
+<h3 class="stormento-name">Stormento</h3>
+<p>Follow storms on a live radar map and keep an eye on the places that matter to you.</p>
+<div class="project-link"><span class="beta-status">Public beta coming soon</span></div>
+</article>
 <article>
 <div class="art dough"><svg aria-hidden="true" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" stroke="currentColor" fill="none" stroke-width="1.6"><g><path d="M-110 -10 C210 58 -160 191 122 315"/><path d="M-93 -10 C225 58 -145 191 136 315"/><path d="M-76 -10 C240 58 -130 191 150 315"/><path d="M-59 -10 C255 58 -115 191 164 315"/><path d="M-42 -10 C270 58 -100 191 178 315"/><path d="M-25 -10 C285 58 -85 191 192 315"/><path d="M-8 -10 C300 58 -70 191 206 315"/><path d="M9 -10 C315 58 -55 191 220 315"/><path d="M26 -10 C330 58 -40 191 234 315"/><path d="M43 -10 C345 58 -25 191 248 315"/><path d="M60 -10 C360 58 -10 191 262 315"/></g><g transform="translate(600 300) rotate(180)"><path d="M-110 -10 C210 58 -160 191 122 315"/><path d="M-93 -10 C225 58 -145 191 136 315"/><path d="M-76 -10 C240 58 -130 191 150 315"/><path d="M-59 -10 C255 58 -115 191 164 315"/><path d="M-42 -10 C270 58 -100 191 178 315"/><path d="M-25 -10 C285 58 -85 191 192 315"/><path d="M-8 -10 C300 58 -70 191 206 315"/><path d="M9 -10 C315 58 -55 191 220 315"/><path d="M26 -10 C330 58 -40 191 234 315"/><path d="M43 -10 C345 58 -25 191 248 315"/><path d="M60 -10 C360 58 -10 191 262 315"/></g></svg><img width="108" height="108" src="assets/doughgesh.svg" alt=""></div>
 <h3 class="doughgesh-name" aria-label="Doughgesh">dough<span>gesh</span><i>.</i></h3>
@@ -116,7 +122,10 @@ function paint(){
    return ease(clamp((height-box.top)/(height*.48+box.height*.42)))
  })
  const finish=clamp((end-y)/Math.max(1,height*.18))
- const values=bounds.map(({top})=>ease(clamp((top/height-.80)/.20))*finish)
+ const values=bounds.map(({top},i)=>{
+   const delay=i===3&&innerWidth>=640 ? .04 : 0
+   return ease(clamp((top/height-.80+delay)/.20))*finish
+ })
  artwork.forEach((el,i)=>el.style.setProperty('--draw',Math.max(drawing[i],1-finish).toFixed(4)))
  document.body.style.setProperty('--read',clamp(y/Math.max(end,1)))
  hero.style.setProperty('--exit',clamp(-heroBox.top/heroBox.height))

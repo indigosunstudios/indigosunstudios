@@ -86,6 +86,8 @@ footer{flex-wrap:wrap;gap:0 24px}footer span{flex:1 0 100%}
 .portfolio h3{font:600 clamp(32px,3vw,48px)/1.1 Fraunces,serif;letter-spacing:-.035em;margin:0}
 .portfolio p{grid-column:1/-1;margin:16px 0 8px;align-self:start;max-width:31em;text-wrap:pretty}
 .project-link{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap}
+.beta-status{display:flex;align-items:center;gap:9px;min-height:45px;font-size:14px;font-weight:600}
+.beta-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .portfolio a{justify-self:start;border-bottom:2px solid var(--gold);padding:10px 0;display:flex;gap:10px;align-items:center}
 .portfolio a span{font:20px Arial}
 .portfolio small{margin-left:18px;font-size:14px}
@@ -106,10 +108,13 @@ nav a{font-size:clamp(12px,3.5vw,15px)}
 .portfolio p{margin-top:8px}
 }
 @media(max-width:420px){.art{width:60px;margin-right:14px}.portfolio h3{font-size:29px}}
+@font-face{font-family:StormDM;src:url(assets/dm.woff) format("woff");font-display:swap}
 @font-face{font-family:DoughNews;src:url(assets/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.portfolio .stormento-name{font-family:StormDM,sans-serif;letter-spacing:-.048em;font-weight:750;color:#102a3b}
 .portfolio .doughgesh-name{font-family:DoughNews,serif;letter-spacing:-.032em;font-weight:700;font-variation-settings:"opsz" 34;position:relative;top:.07em;color:#0b0b0b}
 .doughgesh-name span{color:#806142}
 .doughgesh-name i{color:#ff873c;font-style:normal}
+.night .stormento-name{color:#f6fafb}
 .night .doughgesh-name{color:#fff3df}
 .night .doughgesh-name span{color:#c9b69d}
 
@@ -193,14 +198,4 @@ nav a{font-size:clamp(12px,3.5vw,15px)}
   .flow .trace{stroke-dasharray:1;stroke-dashoffset:calc((1 - var(--draw,1)) * .78)}
   .flow .orb{transform:translateY(calc((1 - var(--draw,1)) * 48px))}
   .flow .glint{transform-origin:50% 50%;transform:scaleX(calc(.55 + .45 * var(--draw,1)))}
-}
-
-/* Align a single listing with the illustrated sections. */
-.portfolio:has(>article:only-child){grid-template-columns:1fr}
-@media(min-width:640px){
-  .projects:has(article:only-child){display:grid;grid-template-columns:51% 46%;justify-content:space-between;align-items:start}
-  .portfolio:has(>article:only-child){margin-top:0}
-}
-@media(640px <= width <= 900px){
-  .projects:has(article:only-child){grid-template-columns:44% 52%}
 }
